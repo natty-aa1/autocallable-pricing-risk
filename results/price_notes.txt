@@ -1,0 +1,28 @@
+Zero-vol check, HSCEI: price 102.4516 (expected 102.4516), called at 6m: 100%
+Zero-vol check, KOSPI 200: price 102.4516 (expected 102.4516), called at 6m: 100%
+
+Summary: 8% p.a. coupon, base-case vol, 100,000 paths, seed 42
+Prices are % of notional, investor's side.
+
+                                       HSCEI   KOSPI 200
+Knock-in barrier                         50%         40%
+Vol (3y realised)                     24.92%      41.07%
+Dividend yield q                          3%          2%
+Price (% notional)                     99.31       93.01
+  std error                             0.06        0.09
+P(called at 0.5y, trigger 95%)         58.1%       52.1%
+P(called at 1.0y, trigger 90%)         14.0%       13.1%
+P(called at 1.5y, trigger 85%)          6.9%        6.4%
+P(called at 2.0y, trigger 80%)          4.4%        4.3%
+P(called at 2.5y, trigger 75%)          3.0%        3.0%
+P(called at 3.0y, trigger 70%)          2.3%        2.3%
+P(matures, no knock-in)                 3.0%        3.0%
+P(matures, knocked in: loss)            8.3%       15.9%
+  avg payout if loss                    47.0        35.5
+P(knock-in while alive)                 9.0%       17.5%
+Average life (years)                    1.11        1.28
+Check: probabilities sum to           1.0000      1.0000
+
+Price at other vols (% notional, investor's side)
+  HSCEI      3y vol 24.92%: 99.31 (KI 9.0%)   full vol 28.89%: 96.94 (KI 13.4%)   12m vol 19.21%: 102.50 (KI 3.3%)
+  KOSPI 200  3y vol 41.07%: 93.01 (KI 17.5%)   full vol 24.58%: 102.77 (KI 2.9%)   12m vol 63.80%: 81.76 (KI 34.2%)

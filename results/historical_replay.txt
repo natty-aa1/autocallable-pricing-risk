@@ -1,0 +1,51 @@
+Part A: HSCEI, 168 hypothetical notes, issued monthly 2010-01-04 to 2023-12-01 (50% knock-in, 8% p.a. coupon), data to 2026-12-18
+
+  called early (obs 1 to 5)      :  92.9%  (156)
+    called at obs 1 (0.5y)        60.1%  (101)
+    called at obs 2 (1.0y)        17.3%  (29)
+    called at obs 3 (1.5y)         6.5%  (11)
+    called at obs 4 (2.0y)         5.4%  (9)
+    called at obs 5 (2.5y)         3.6%  (6)
+    called at obs 6 (3.0y)         2.4%  (4)
+  called at maturity (obs 6)     :   2.4%  (4)
+  matured whole (no knock-in)    :   1.2%  (2)
+  lost capital                   :   3.6%  (6)
+  knocked in at some point       :   3.6%  (6; 0 of these were still called later)
+  average loss when capital lost : -44.9% of notional (worst -54.4%)
+  average annualised return      : +7.09% (all notes), +8.02% (no loss), -18.13% (loss)
+
+  Worst five issue months
+       issue   initial        outcome  knock-in date    redeemed  payout ann. return
+  2021-02-01  11454.18   capital loss     2022-10-12  2024-02-01    45.6     -23.04%
+  2021-03-01  11453.68   capital loss     2022-10-12  2024-03-01    50.0     -20.62%
+  2021-04-01  11217.41   capital loss     2022-10-13  2024-04-02    53.1     -18.98%
+  2021-06-01  10990.75   capital loss     2022-10-24  2024-06-03    59.4     -15.89%
+  2021-05-03  10713.00   capital loss     2022-10-24  2024-05-03    61.1     -15.13%
+
+  Capital losses by issue year: 2021: 6/12
+
+  Saved figure -> results/figures/hscei_replay_returns.png
+
+Part B: KOSPI 200 hypothetical notes (40% knock-in, 8% p.a. coupon). Today = 2026-12-18, close 790.88
+
+  Jan 2026 issue: issued 2026-01-02 at 624.17
+    today's level       : 126.7% of initial
+    lowest close since  : 103.9% of initial
+    STATUS              : called at obs 1 on 2026-07-02 -> paid 104.0% (+8.2% annualised). The note no longer exists, so it has no barrier distance or vega today.
+
+  June 2026 peak: issued 2026-06-22 at 1477.22
+    today's level       : 53.5% of initial
+    lowest close since  : 49.0% of initial
+    status              : alive, 0.49y old, 2.51y left; next observation 2026-12-22 (trigger 95%)
+    knocked in          : no
+    distance to barrier : 13.5 points of initial; the index must fall a further 25.3% to knock in (below 590.89)
+    model value today   : 61.75% of notional (se 0.13), investor's side; P(knock-in from here) 70.3%
+    issuer vega today   : 0.5139 per vol point (se 0.0117)
+    vega map peak       : 0.8147 at 75% of initial -> today's level is BELOW the peak, past the peak, on the way down towards the sign flip at the barrier
+
+  Comparison
+                        issued   initial  today % init  knocked in           status  to barrier  issuer vega
+  Jan 2026 issue    2026-01-02    624.17        126.7%          no  called at obs 1           -            -
+  June 2026 peak    2026-06-22   1477.22         53.5%          no            alive  25.3% fall        0.514
+
+  Saved figure -> results/figures/kospi200_2026_notes_vega.png

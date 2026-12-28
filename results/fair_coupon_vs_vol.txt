@@ -1,0 +1,33 @@
+Fair coupon (note worth 100% of notional to the investor), 100,000 paths, seed 42
+
+                        vol  fair coupon  price check  P(knock-in)  avg life
+  HSCEI           3y 24.92%       8.85%     100.0000         9.0%     1.11y
+  HSCEI         full 28.89%      11.93%     100.0000        13.4%     1.17y
+  HSCEI          12m 19.21%       5.10%     100.0000         3.3%     1.00y
+  KOSPI 200       3y 41.07%      17.09%     100.0000        17.5%     1.28y
+  KOSPI 200     full 24.58%       5.04%     100.0000         2.9%     1.07y
+  KOSPI 200      12m 63.80%      37.54%     100.0000        34.2%     1.47y
+
+KOSPI 200 fair coupon against vol
+  vol 15.0%:  3.09%
+  vol 17.5%:  3.22%
+  vol 20.0%:  3.58%
+  vol 22.5%:  4.26%
+  vol 25.0%:  5.22%
+  vol 27.5%:  6.54%
+  vol 30.0%:  8.10%
+  vol 32.5%:  9.90%
+  vol 35.0%: 11.89%
+  vol 37.5%: 14.00%
+  vol 40.0%: 16.17%
+  vol 42.5%: 18.38%
+  vol 45.0%: 20.71%
+  vol 47.5%: 22.90%
+  vol 50.0%: 25.21%
+  vol 52.5%: 27.55%
+  vol 55.0%: 29.76%
+  vol 57.5%: 31.96%
+  vol 60.0%: 34.19%
+  check: coupon rises with vol at every step: True
+
+Saved figure -> results/figures/kospi200_fair_coupon_vs_vol.png

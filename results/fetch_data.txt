@@ -1,0 +1,25 @@
+
+HSCEI  [yfinance ^HSCE, data/raw/HSCE.csv]
+  first date : 2008-01-02
+  last date  : 2026-12-18
+  rows       : 4671
+  % missing  : 0.00% (empty closes in the rows we have)
+  duplicate dates : 0
+  prices <= 0     : 0
+  daily moves > 8%: 18  (largest: 15.6% on 2008-10-30)
+
+KOSPI 200  [investing.com CSV data/raw/KS200_investing.csv]
+  first date : 2008-01-02
+  last date  : 2026-12-18
+  rows       : 4680
+  % missing  : 0.00% (empty closes in the rows we have)
+  duplicate dates : 0
+  prices <= 0     : 0
+  daily moves > 8%: 18  (largest: 18.2% on 2026-07-31)
+  check vs file's 'Change %': max gap 0.00 pts, rows off by > 0.05 pts: 0
+
+Saved figure -> results/figures/hscei_kospi200_rebased.png
+
+Annualised realised volatility (std of daily log returns x sqrt(252))
+  HSCEI      full sample: 28.89% (4670 returns)   last 3y: 24.92% (738 returns)   last 12m: 19.21% (246 returns)
+  KOSPI 200  full sample: 24.58% (4679 returns)   last 3y: 41.07% (732 returns)   last 12m: 63.80% (244 returns)

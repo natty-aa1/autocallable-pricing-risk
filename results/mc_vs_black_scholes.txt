@@ -1,0 +1,11 @@
+1-year ATM European call (spot 100, r 3%, q 3%, vol 24.92%), price as % of spot
+  Black-Scholes : 9.6229
+  Monte Carlo   : 9.6599  (std error 0.0524, 100,000 paths, seed 42)
+  Difference    : +0.0370  = +0.71 std errors
+  Mean S_T      : 100.0515  vs forward 100.0000 (r = q, so forward = spot)
+
+Convergence (same seed)
+     paths  MC price  std err  MC - BS  in SEs
+    10,000    9.7573   0.1669  +0.1344   +0.81
+    50,000    9.6214   0.0736  -0.0015   -0.02
+   100,000    9.6599   0.0524  +0.0370   +0.71
