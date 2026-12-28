@@ -1,16 +1,17 @@
 # HSCEI / KOSPI 200 Autocallable: Pricing and Risk
 
-A Monte Carlo pricer for a 3-year Korean-style step-down autocallable on the HSCEI and the KOSPI 200, in Python. It maps how the issuer's vega changes as the index falls and the note ages, tests how much an assumed volatility skew changes that picture, and runs hypothetical notes through real index data.
-
-**Every note in this project is hypothetical.** The product terms are assumed, not taken from a real term sheet, and the skew is an assumption, not calibrated to option prices.
+An autocallable pays investors a high coupon and can end early, but they can lose heavily if the index crashes. Notes like these, linked to the HSCEI, caused large losses for Korean investors in 2024. This project prices one in Python, maps the volatility risk the issuing bank has to manage, and tests hypothetical notes on real index data.
 
 ## Key findings
 
-1. **Issuer vega peaks well above the knock-in barrier, and the peak moves towards it as the note ages.** For the HSCEI note (50% knock-in, flat 24.92% vol), peak issuer vega is 1.15% of notional per vol point at 80% of initial with 3 years left, rising to 1.53 at 60% with 6 months left. It turns negative around the barrier at every time left.
-2. **Under an assumed skew, flat vol overstates peak vega.** With skew 0.25 (vol = ATM − 0.25 × ln(level/initial)), the HSCEI note is worth 1.90 points less, its fair coupon rises from 8.85% to 11.45%, and peak issuer vega falls by 50% with 3 years left (by 44% with 1 year left). The direction holds for skews of 0.15 and 0.35.
-3. **Hypothetical notes on real HSCEI data mostly autocall, and the losses cluster.** Of 168 monthly notes issued from 2010 to 2023 (8% coupon), 92.9% were called early and 3.6% lost capital. All six losses were 2021 issues (6 of the 12 issued that year), with an average loss of 44.9% of notional. After daily delta hedging, the issuer's P&L is correlated with realised vol minus pricing vol: correlation +0.36 raw, and +0.71 after removing the issue margin.
+1. **The bank's volatility risk moves as the note ages.** Issuer vega peaks at 80% of the starting index level with 3 years left and at 60% with 6 months left, against a 50% knock-in barrier. The peak also grows, from 1.15% to 1.53% of notional per vol point.
 
-![Issuer vega by index level and time left](results/figures/hscei_vega_heatmap.png)
+   ![Issuer vega by index level and time left](results/figures/hscei_vega_heatmap.png)
+
+2. **Ignoring skew overstates that risk.** An assumed volatility skew halves peak vega with 3 years left and cuts the note's value by 1.9 points.
+3. **Losses are rare but clustered.** Of 168 hypothetical monthly HSCEI notes issued from 2010 to 2023, 93% were called early and 3.6% lost capital, by 45% on average. All six losing notes were issued between February and July 2021.
+
+All notes are hypothetical, with assumed terms. The skew is assumed, not calibrated to option prices.
 
 ## Product
 
@@ -74,7 +75,7 @@ Realised vol in other windows, which the pricing tests also use:
 - **Aged notes, zero vol, 6 months left:** at 100% the note pays 124.6659 and at 60% it pays the same (no knock-in), both as expected. At 45% (knocked in) it pays 44.3300, as expected.
 - **Zero skew:** the local-vol engine with skew 0 reproduces the flat-vol price exactly (100.0000; difference 0.00 standard errors on the same random draws).
 - **Fair coupon:** at every solved coupon the note reprices to 100.0000.
-- **Gamma stability:** with a 5% bump, gamma from seeds 42, 7 and 123 agrees in sign at 19 of 19 levels. The largest spread is 0.0095, or 3.3 standard errors.
+- **Gamma stability:** with a 5% bump, gamma from seeds 42, 7 and 123 agrees in sign at 19 of 19 levels. The largest spread is 3.3 standard errors.
 
 ## Method
 
@@ -114,11 +115,11 @@ The KOSPI 200 price ranges from 81.76 to 102.77 across the three vols (63.80% to
 ### Issuer Greeks (HSCEI, 3 years left)
 
 From the issuer's side ([results/issuer_greeks.txt](results/issuer_greeks.txt)):
-- **Delta:** −0.2527 per 1% index move at 100%, reaching −1.6139 at 55%, just above the barrier.
-- **Gamma:** the issuer is long gamma above the barrier (0.0320 at 80%) and short from 50% down (−0.0570 at 50%, where the 5% bump reaches across the barrier).
-- **Vega:** 0.6322 per vol point at 100%, peaking at 1.1543 at 80%, and changing sign at about 51.4%.
+- **Delta:** −0.25 per 1% index move at 100%, reaching −1.61 at 55%, just above the barrier.
+- **Gamma:** the issuer is long gamma above the barrier (0.032 at 80%) and short from 50% down (−0.057 at 50%, where the 5% bump reaches across the barrier).
+- **Vega:** 0.63 per vol point at 100%, peaking at 1.15 at 80%, and changing sign around the barrier.
 
-For the KOSPI 200 note (40% knock-in, 41.07% vol), issuer vega peaks at 0.9353 at 82.5% and changes sign at about 39.9%.
+For the KOSPI 200 note (40% knock-in, 41.07% vol), issuer vega peaks at 0.94 at 82.5% and changes sign around the barrier.
 
 ![HSCEI issuer Greeks](results/figures/hscei_issuer_greeks.png)
 
@@ -126,16 +127,16 @@ For the KOSPI 200 note (40% knock-in, 41.07% vol), issuer vega peaks at 0.9353 a
 
 From the issuer's side, flat vol ([results/vega_heatmap.txt](results/vega_heatmap.txt)):
 
-| Time left | Peak level | Peak vega (std err) | Vega turns negative at |
-|---|---|---|---|
-| 3.0y | 80% | 1.1543 (0.0170) | about 51.4% |
-| 2.5y | 75% | 1.2064 (0.0178) | about 51.8% |
-| 2.0y | 75% | 1.2935 (0.0190) | about 51.9% |
-| 1.5y | 70% | 1.3930 (0.0199) | about 51.7% |
-| 1.0y | 65% | 1.5189 (0.0211) | about 51.2% |
-| 0.5y | 60% | 1.5290 (0.0220) | about 50.5% |
+| Time left | Peak level | Peak vega (std err) |
+|---|---|---|
+| 3.0y | 80% | 1.15 (0.02) |
+| 2.5y | 75% | 1.21 (0.02) |
+| 2.0y | 75% | 1.29 (0.02) |
+| 1.5y | 70% | 1.39 (0.02) |
+| 1.0y | 65% | 1.52 (0.02) |
+| 0.5y | 60% | 1.53 (0.02) |
 
-The grid uses 5% steps, so peak levels are accurate to about ±2.5%. The zero crossing is interpolated between 55% and 50%.
+At every time left, vega changes sign around the barrier. The grid uses 5% steps, so peak levels are accurate to about ±2.5%.
 
 ### Skew test (HSCEI, assumed skew)
 
@@ -143,12 +144,12 @@ These use the coupon that is fair under flat vol, 8.85% ([results/skew_test.txt]
 
 | Skew | Price at 100% | Change vs flat | Fair coupon | Peak vega, 3y left (vs flat) | Peak vega, 1y left (vs flat) |
 |---|---|---|---|---|---|
-| 0 (flat) | 100.00 | | 8.85% | 1.1543 at 80% | 1.5189 at 65% |
-| 0.15 | 98.57 | −1.43 | 10.75% | 0.7059 (−39%) | 1.0350 (−32%) |
-| 0.25 | 98.10 | −1.90 | 11.45% | 0.5728 (−50%) | 0.8441 (−44%) |
-| 0.35 | 97.83 | −2.17 | 11.88% | 0.5209 (−55%) | 0.7275 (−52%) |
+| 0 (flat) | 100.00 | | 8.85% | 1.15 at 80% | 1.52 at 65% |
+| 0.15 | 98.57 | −1.43 | 10.75% | 0.71 (−39%) | 1.03 (−32%) |
+| 0.25 | 98.10 | −1.90 | 11.45% | 0.57 (−50%) | 0.84 (−44%) |
+| 0.35 | 97.83 | −2.17 | 11.88% | 0.52 (−55%) | 0.73 (−52%) |
 
-With 3 years left, the level where vega turns negative depends heavily on the skew: about 51.4% flat, 41.7% at 0.25 and 31.4% at 0.35. With 1 year left it stays at about 51% to 52%.
+With 3 years left, the level where vega turns negative depends heavily on the skew: approximately 51.4% flat, 41.7% at 0.25 and 31.4% at 0.35. With 1 year left it stays at approximately 51% to 52%. These levels are approximate: they are interpolated on a 5% grid.
 
 ![Issuer vega, flat vol against skew](results/figures/hscei_vega_flat_vs_skew.png)
 
@@ -177,7 +178,7 @@ With 3 years left, the level where vega turns negative depends heavily on the sk
 | Knocked in | no | no (lowest close 49.0% of initial) |
 | Status | called on 2 Jul 2026, paid 104.0% | alive, 2.51 years left |
 | Distance to barrier | — | a further 25.3% fall |
-| Issuer vega today | — | 0.5139 per vol point, past its vega peak of 0.8147 at 75% |
+| Issuer vega today | — | 0.51 per vol point, past its vega peak of 0.81 at 75% |
 
 ![KOSPI 200 June 2026 note on its vega map](results/figures/kospi200_2026_notes_vega.png)
 
